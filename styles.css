@@ -1,0 +1,3209 @@
+/* ==========================================================
+   PROFESSIONAL AGRICULTURAL DATA ANALYTICS PORTFOLIO
+
+   Design: Modern Sage & Slate
+   Layout: Professional Research Dashboard
+   Appearance: Light, Dark and System
+   ========================================================== */
+
+/* ==========================================================
+   01. LIGHT THEME
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  --background: #e7eae5;
+  --surface: #f0f0e9;
+  --surface-soft: #dce5dc;
+
+  --primary: #28473e;
+  --primary-light: #24594c;
+  --accent: #d3bf91;
+
+  --text: #26332f;
+  --muted: #4b5b53;
+  --border: #ccd5cc;
+
+  --avatar-background: #d1dcd2;
+
+  --hero-background: #28473e;
+  --hero-text: #e8ede5;
+  --hero-muted: #c8d7cf;
+
+  --button-background: #dce5dc;
+  --button-text: #26332f;
+  --button-hover: #cad9cb;
+
+  --secondary-hover: #3a5c4c;
+  --focus-color: #795a26;
+
+  --radius: 14px;
+}
+
+/* ==========================================================
+   02. DARK THEME
+   ========================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #202824;
+  --surface: #2b3731;
+  --surface-soft: #35443b;
+
+  --primary: #aad2ba;
+  --primary-light: #aad2ba;
+  --accent: #d3bf91;
+
+  --text: #dde7de;
+  --muted: #b7c6bc;
+  --border: #45574c;
+
+  --avatar-background: #3b5043;
+
+  --hero-background: #31473c;
+  --hero-text: #e8ede5;
+  --hero-muted: #c8d7cf;
+
+  --button-background: #aad2ba;
+  --button-text: #202824;
+  --button-hover: #c2e1cf;
+
+  --secondary-hover: #405b4b;
+  --focus-color: #d3bf91;
+}
+
+/* ==========================================================
+   03. SYSTEM APPEARANCE
+   ========================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --background: #202824;
+    --surface: #2b3731;
+    --surface-soft: #35443b;
+
+    --primary: #aad2ba;
+    --primary-light: #aad2ba;
+    --accent: #d3bf91;
+
+    --text: #dde7de;
+    --muted: #b7c6bc;
+    --border: #45574c;
+
+    --avatar-background: #3b5043;
+
+    --hero-background: #31473c;
+    --hero-text: #e8ede5;
+    --hero-muted: #c8d7cf;
+
+    --button-background: #aad2ba;
+    --button-text: #202824;
+    --button-hover: #c2e1cf;
+
+    --secondary-hover: #405b4b;
+    --focus-color: #d3bf91;
+  }
+}
+
+/* ==========================================================
+   04. GLOBAL STYLES
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+p {
+  overflow-wrap: anywhere;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--primary-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 4px;
+}
+
+/* ==========================================================
+   05. ACCESSIBILITY
+   ========================================================== */
+
+.skip-link {
+  position: fixed;
+
+  top: 12px;
+  left: 12px;
+
+  z-index: 1000;
+
+  padding: 12px 20px;
+
+  background: var(--hero-background);
+  color: var(--hero-text);
+
+  border-radius: 8px;
+
+  transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.main-content:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 4px;
+}
+
+/* ==========================================================
+   06. PROFESSIONAL DASHBOARD LAYOUT
+   ========================================================== */
+
+.portfolio-layout {
+  display: grid;
+
+  grid-template-columns: 290px minmax(0, 1fr);
+
+  gap: 28px;
+
+  max-width: 1380px;
+
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+/* ==========================================================
+   07. PROFESSIONAL SIDEBAR
+   ========================================================== */
+
+.sidebar {
+  position: sticky;
+
+  top: 24px;
+
+  align-self: start;
+
+  max-height: calc(100vh - 48px);
+
+  overflow-y: auto;
+
+  padding: 8px 10px 24px;
+}
+
+.identity {
+  text-align: center;
+}
+
+/* ==========================================================
+   08. PROFESSIONAL PROFILE PHOTOGRAPH
+   ========================================================== */
+
+.avatar {
+  display: grid;
+  place-items: center;
+
+  width: min(100%, clamp(140px, 22vh, 180px));
+
+  aspect-ratio: 1 / 1;
+
+  margin: 0 auto 16px;
+
+  background: var(--avatar-background);
+  color: var(--primary);
+
+  border-radius: 50%;
+
+  overflow: hidden;
+}
+
+.avatar svg {
+  width: 48px;
+  height: 48px;
+}
+
+.avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================================
+   09. PROFESSIONAL IDENTITY
+   ========================================================== */
+
+.profile-name {
+  margin: 0 0 12px;
+
+  color: var(--text);
+
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+
+  letter-spacing: -0.5px;
+
+  text-align: center;
+}
+
+.professional-title,
+.professional-roles {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.professional-designation,
+.professional-title strong {
+  display: block;
+
+  margin: 0 0 8px;
+
+  color: var(--primary);
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.professional-roles {
+  display: block;
+}
+
+.location {
+  margin: 8px 0 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+.location:empty {
+  display: none;
+}
+
+/* ==========================================================
+   10. COMPACT HORIZONTAL CONTACT ICONS
+
+   All researcher and contact icons share one horizontal row.
+   Grid columns automatically adjust to available sidebar width.
+   ========================================================== */
+
+.sidebar .researcher-links {
+  display: grid;
+
+  grid-template-rows: auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+
+  align-items: start;
+  justify-items: stretch;
+
+  width: 100%;
+  max-width: 280px;
+
+  gap: 4px;
+
+  margin: 14px auto 18px;
+  padding: 10px 0;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Individual contact links */
+
+.sidebar .researcher-links .researcher-icon {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 44px;
+  height: auto;
+
+  gap: 5px;
+
+  margin: 0;
+  padding: 5px 0;
+
+  color: var(--primary);
+
+  border-radius: 6px;
+
+  text-decoration: none;
+}
+
+/* Uniform icon containers */
+
+.sidebar .researcher-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+}
+
+/* Scopus, Google Scholar and Email icons */
+
+.sidebar .researcher-icon svg,
+.sidebar .researcher-symbol svg {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  max-width: 20px;
+  max-height: 20px;
+}
+
+/* ORCID icon */
+
+.sidebar .orcid-mark {
+  display: grid;
+  place-items: center;
+
+  width: 20px;
+  height: 20px;
+
+  background: #a6ce39;
+  color: #203000;
+
+  border-radius: 50%;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Visible icon labels */
+
+.sidebar .researcher-label {
+  display: block;
+
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+/* Hover interaction */
+
+.sidebar .researcher-icon:hover {
+  background: var(--surface-soft);
+}
+
+.sidebar .researcher-icon:hover .researcher-label {
+  text-decoration: underline;
+}
+
+/* Keyboard accessibility */
+
+.sidebar .researcher-icon:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+/* ==========================================================
+   11. SIDEBAR NAVIGATION
+   ========================================================== */
+
+nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+nav a {
+  display: block;
+
+  padding: 8px 10px;
+
+  color: var(--text);
+
+  border-radius: 7px;
+
+  font-size: 15px;
+
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--surface-soft);
+  color: var(--primary);
+
+  text-decoration: underline;
+}
+
+/* ==========================================================
+   12. APPEARANCE CONTROL
+   ========================================================== */
+
+.theme-control {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-top: 24px;
+  padding: 14px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.theme-control[hidden] {
+  display: none;
+}
+
+.theme-control label {
+  color: var(--muted);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.theme-control select {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 8px 10px;
+
+  background: var(--surface-soft);
+  color: var(--text);
+
+  border: 1px solid var(--muted);
+  border-radius: 7px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+/* ==========================================================
+   13. COMPACT PROFESSIONAL HERO
+   ========================================================== */
+
+.hero {
+  padding: 26px;
+
+  background: var(--hero-background);
+  color: var(--hero-text);
+
+  border-radius: var(--radius);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+
+  color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 1.4px;
+}
+
+.hero h2 {
+  margin: 0 0 12px;
+
+  color: var(--hero-text);
+
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+
+  letter-spacing: -0.6px;
+}
+
+.hero-description {
+  margin: 0 0 16px;
+
+  color: var(--hero-muted);
+
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+/* ==========================================================
+   14. PROFESSIONAL WEBSITE BUTTONS
+   ========================================================== */
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 46px;
+
+  padding: 10px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition: background-color 0.15s ease;
+}
+
+.primary-button {
+  background: var(--button-background);
+  color: var(--button-text);
+}
+
+.primary-button:hover {
+  background: var(--button-hover);
+  color: var(--button-text);
+
+  text-decoration: none;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--hero-text);
+
+  border-color: #a9c4b3;
+}
+
+.secondary-button:hover {
+  background: var(--secondary-hover);
+  color: var(--hero-text);
+
+  text-decoration: none;
+}
+
+.hero a:focus-visible {
+  outline-color: var(--accent);
+}
+
+/* ==========================================================
+   15. PROFESSIONAL CONTENT SECTIONS
+   ========================================================== */
+
+section {
+  margin: 20px 0;
+
+  padding: 22px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  scroll-margin-top: 24px;
+}
+
+section h2 {
+  margin: 0 0 15px;
+
+  color: var(--primary);
+
+  font-size: 23px;
+  font-weight: 600;
+
+  letter-spacing: -0.3px;
+}
+
+section p:last-child {
+  margin-bottom: 0;
+}
+
+.entry {
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--border);
+
+  overflow-wrap: anywhere;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+
+  border-bottom: none;
+}
+
+.entry h3 {
+  margin: 0 0 10px;
+
+  color: var(--primary);
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+.empty-state {
+  color: var(--muted);
+
+  font-size: 15px;
+}
+
+/* ==========================================================
+   16. RESEARCH IMPACT DASHBOARD
+   ========================================================== */
+
+.research-impact {
+  margin: 22px 0 18px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+}
+
+.research-impact h2 {
+  margin: 0 0 16px;
+
+  color: var(--primary);
+
+  font-size: 23px;
+}
+
+.statistics {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 120px;
+
+  padding: 20px 12px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.stat-card strong {
+  display: block;
+
+  color: var(--primary);
+
+  font-size: 36px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1.2;
+}
+
+.stat-card span {
+  display: block;
+
+  margin-top: 14px;
+
+  color: var(--text);
+
+  font-size: 15px;
+
+  overflow-wrap: anywhere;
+}
+
+.metrics-source,
+.metrics-updated {
+  margin: 14px 0 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   17. RESEARCH INTERESTS
+   ========================================================== */
+
+#research-interests {
+  margin-top: 18px;
+}
+
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.interest-list li {
+  padding: 8px 14px;
+
+  background: var(--surface-soft);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  font-size: 14px;
+}
+
+/* ==========================================================
+   18. APA SCIENTIFIC PUBLICATION REFERENCES
+   ========================================================== */
+
+.publication-entry {
+  line-height: 1.8;
+}
+
+.apa-reference {
+  padding-left: 2em;
+  text-indent: -2em;
+
+  color: var(--text);
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.apa-reference a {
+  color: var(--primary-light);
+
+  text-decoration: underline;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   19. CONTACT INFORMATION
+   ========================================================== */
+
+#contact a {
+  color: var(--primary-light);
+
+  font-weight: 500;
+}
+
+/* ==========================================================
+   20. WEBSITE FOOTER
+   ========================================================== */
+
+footer {
+  padding: 22px 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  text-align: center;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+/* ==========================================================
+   21. TABLET RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 1000px) {
+  .portfolio-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+
+    gap: 20px;
+
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .stat-card {
+    min-height: 110px;
+
+    padding: 16px 10px;
+  }
+
+  .stat-card strong {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================================
+   22. MOBILE RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  .portfolio-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+
+    padding: 16px;
+  }
+
+  .sidebar {
+    position: static;
+
+    max-height: none;
+
+    overflow-y: visible;
+
+    padding: 12px 0 0;
+  }
+
+  .avatar {
+    width: min(100%, 160px);
+  }
+
+  .sidebar .researcher-links {
+    max-width: 260px;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 6px;
+  }
+
+  nav a {
+    padding: 8px 12px;
+
+    background: var(--surface-soft);
+
+    font-size: 13px;
+  }
+
+  .theme-control {
+    max-width: 320px;
+
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero {
+    padding: 24px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .statistics {
+    gap: 8px;
+  }
+
+  .stat-card {
+    min-height: 105px;
+
+    padding: 12px 8px;
+  }
+
+  .stat-card strong {
+    font-size: 28px;
+  }
+
+  .stat-card span {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  .research-impact {
+    padding: 0;
+  }
+
+  .apa-reference {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================================
+   23. SMALL MOBILE SCREENS
+   ========================================================== */
+
+@media (max-width: 420px) {
+  .portfolio-layout {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .statistics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
+
+/* ==========================================================
+   24. REDUCED MOTION ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
+   END OF PROFESSIONAL PORTFOLIO STYLESHEET
+   ========================================================== */
+
+/* BEGIN PROFESSIONAL EMAIL POPUP */
+
+
+/* Existing email icon appearance */
+
+.sidebar .researcher-links .researcher-email-trigger {
+    background: transparent;
+    border: none;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.sidebar .researcher-links .researcher-email-trigger:hover {
+    background: var(--surface-soft);
+}
+
+
+/* Compact popup positioned above the email icon */
+
+#email-address-popup {
+    position: fixed;
+
+    inset: auto;
+
+    width: min(252px, calc(100% - 16px));
+
+    height: fit-content;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: auto;
+
+    background: var(--background);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+
+    text-align: center;
+}
+
+
+/* Hide the popup when closed */
+
+#email-address-popup:not(:popover-open) {
+    display: none;
+}
+
+
+/* No dark background overlay */
+
+#email-address-popup::backdrop {
+    background: transparent;
+}
+
+
+/* Compact email address container */
+
+.email-address-container {
+    padding: 10px 8px;
+}
+
+
+/* Selectable email address */
+
+.email-popup-address {
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 3px 0;
+
+    background: transparent;
+    color: var(--text);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-align: center;
+
+    cursor: text;
+
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.email-popup-address:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 1px;
+}
+
+
+/* Compact copy email button */
+
+.email-copy-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 44px;
+
+    box-sizing: border-box;
+
+    gap: 6px;
+
+    margin: 0;
+    padding: 8px 10px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: none;
+    border-top: 1px solid var(--border);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    cursor: pointer;
+}
+
+
+/* Small copy icon */
+
+#email-address-popup .email-copy-button svg {
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    max-width: 14px;
+    max-height: 14px;
+
+    flex-shrink: 0;
+}
+
+
+/* Copy button interaction */
+
+.email-copy-button:hover {
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+.email-copy-button:active {
+    background: var(--button-background);
+    color: var(--button-text);
+}
+
+.email-copy-button:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: -3px;
+}
+
+
+/* Manual clipboard fallback message */
+
+.email-copy-status {
+    margin: 0;
+    padding: 7px 8px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    text-align: center;
+}
+
+.email-copy-status:empty {
+    display: none;
+}
+
+
+/* Small mobile screens */
+
+@media (max-width: 420px) {
+
+    .email-address-container {
+        padding: 9px 6px;
+    }
+
+    .email-popup-address {
+        font-size: 13px;
+    }
+
+    .email-copy-button {
+        font-size: 12px;
+    }
+}
+
+
+/* END PROFESSIONAL EMAIL POPUP */
+
+/* BEGIN COMPACT THEME ICONS */
+
+
+/* Minimal appearance control */
+
+.sidebar .theme-control.theme-icons-ready {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 12px auto 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+}
+
+
+/* Hide the original appearance dropdown */
+
+.sidebar .theme-control.theme-icons-ready select,
+.sidebar .theme-control.theme-icons-ready label {
+
+    display: none;
+}
+
+
+/* Miniature horizontal theme switcher */
+
+.compact-theme-switcher {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+
+    width: fit-content;
+
+    margin: 0;
+    padding: 2px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+
+/* Compact clickable theme buttons */
+
+.compact-theme-switcher .compact-theme-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+
+    width: 26px;
+    height: 26px;
+
+    min-width: 26px;
+    min-height: 26px;
+
+    max-width: 26px;
+    max-height: 26px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: none;
+    border-radius: 50%;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+
+/* Miniature sun and moon icons */
+
+.compact-theme-switcher .compact-theme-button svg {
+
+    display: block;
+
+    width: 12px;
+    height: 12px;
+
+    min-width: 12px;
+    min-height: 12px;
+
+    max-width: 12px;
+    max-height: 12px;
+
+    flex-shrink: 0;
+
+    pointer-events: none;
+}
+
+
+/* Hover interaction */
+
+.compact-theme-switcher .compact-theme-button:hover {
+
+    background: var(--surface-soft);
+
+    color: var(--primary);
+}
+
+
+/* Highlight the currently active appearance */
+
+.compact-theme-switcher .compact-theme-button.is-active {
+
+    background: var(--surface-soft);
+
+    color: var(--primary);
+
+    box-shadow:
+        inset 0 0 0 1px var(--border);
+}
+
+
+/* Accessible keyboard navigation */
+
+.compact-theme-switcher .compact-theme-button:focus-visible {
+
+    outline: 2px solid var(--focus-color);
+
+    outline-offset: 1px;
+}
+
+
+/* Larger hit areas on touchscreens.
+   The visible icons remain 12 pixels. */
+
+@media (pointer: coarse) {
+
+    .compact-theme-switcher .compact-theme-button {
+
+        width: 32px;
+        height: 32px;
+
+        min-width: 32px;
+        min-height: 32px;
+
+        max-width: 32px;
+        max-height: 32px;
+    }
+}
+
+
+/* Mobile appearance */
+
+@media (max-width: 760px) {
+
+    .sidebar .theme-control.theme-icons-ready {
+
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .compact-theme-switcher .compact-theme-button {
+
+        transition: none;
+    }
+}
+
+
+/* END COMPACT THEME ICONS */
+
+/* BEGIN VERTICAL RESEARCH INTERESTS */
+
+
+/* Vertical research interest list */
+
+#research-interests .research-interest-list {
+
+    display: block;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Individual research interest row */
+
+#research-interests .research-interest-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px 0;
+    margin: 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* First and last research interest */
+
+#research-interests .research-interest-row:first-child {
+
+    padding-top: 8px;
+}
+
+#research-interests .research-interest-row:last-child {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+
+/* Research interest icon */
+
+#research-interests .research-interest-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    flex: 0 0 26px;
+
+    color: var(--primary);
+}
+
+
+/* Compact SVG icon */
+
+#research-interests .research-interest-icon svg {
+
+    display: block;
+
+    width: 24px;
+    height: 24px;
+}
+
+
+/* Research interest text container */
+
+#research-interests .research-interest-text {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+/* Research interest heading */
+
+#research-interests .research-interest-text h3 {
+
+    margin: 0 0 5px;
+
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* Research interest description */
+
+#research-interests .research-interest-text p {
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Mobile responsive layout */
+
+@media (max-width: 760px) {
+
+    #research-interests .research-interest-row {
+
+        gap: 12px;
+
+        padding: 14px 0;
+    }
+
+    #research-interests .research-interest-text p {
+
+        font-size: 14px;
+    }
+}
+
+
+/* END VERTICAL RESEARCH INTERESTS */
+
+/* BEGIN COMPACT DASHBOARD DENSITY */
+
+
+/* Keep the existing responsive layout and colour palette. */
+
+.portfolio-layout {
+    gap: 20px;
+    padding: 16px;
+}
+
+
+/* Introductory banner */
+
+.main-content .hero {
+    padding: 18px;
+}
+
+.main-content .hero .eyebrow {
+    margin: 0 0 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.main-content .hero h2 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 2.3vw, 28px);
+    line-height: 1.3;
+}
+
+.main-content .hero-description {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.main-content .hero-actions {
+    gap: 8px;
+}
+
+.main-content .hero-actions a {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+
+/* Section headings and content spacing */
+
+.main-content section {
+    margin: 14px 0;
+    padding: 16px;
+}
+
+.main-content section h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+
+/* Research impact: retain three equal cards
+   where space permits. */
+
+.main-content .research-impact {
+    margin: 14px 0 12px;
+    padding: 0;
+}
+
+.main-content .statistics {
+    gap: 8px;
+}
+
+.main-content .stat-card {
+    min-height: 76px;
+    padding: 10px 8px;
+    border-radius: 10px;
+}
+
+.main-content .stat-card strong {
+    font-size: 28px;
+    line-height: 1.15;
+}
+
+.main-content .stat-card span {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.main-content .metrics-source,
+.main-content .metrics-updated {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Research interests: keep vertical rows and separators. */
+
+.main-content #research-interests {
+    margin-top: 12px;
+}
+
+.main-content #research-interests .research-interest-row {
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.main-content #research-interests .research-interest-row:first-child {
+    padding-top: 4px;
+}
+
+.main-content #research-interests .research-interest-row:last-child {
+    padding-bottom: 0;
+}
+
+.main-content #research-interests .research-interest-icon {
+    flex-basis: 22px;
+}
+
+.main-content #research-interests .research-interest-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.main-content #research-interests .research-interest-text h3 {
+    margin: 0 0 3px;
+    font-size: 15px;
+}
+
+.main-content #research-interests .research-interest-text p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Desktop and tablet: smaller sidebar,
+   without clipping content. */
+
+@media (min-width: 761px) {
+
+    .portfolio-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        top: 16px;
+        max-height: calc(100vh - 32px);
+        padding: 4px 8px 12px;
+    }
+
+    .sidebar .avatar {
+        width: min(100%, clamp(100px, 17vh, 124px));
+        margin-bottom: 10px;
+    }
+
+    .sidebar .profile-name {
+        margin-bottom: 7px;
+        font-size: 20px;
+    }
+
+    .sidebar .professional-designation,
+    .sidebar .professional-title strong {
+        margin-bottom: 5px;
+        font-size: 15px;
+    }
+
+    .sidebar .professional-title,
+    .sidebar .professional-roles {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .sidebar .researcher-links {
+        margin: 10px auto;
+        padding: 6px 0;
+    }
+
+    .sidebar nav {
+        gap: 1px;
+    }
+
+    .sidebar nav a {
+        padding: 6px 8px;
+        font-size: 14px;
+        line-height: 1.4;
+        min-height: 32px;
+    }
+
+    .sidebar .theme-control.theme-icons-ready {
+        margin-top: 10px;
+    }
+}
+
+
+/* Preserve the mobile sidebar layout. */
+
+@media (max-width: 760px) {
+
+    .portfolio-layout {
+        gap: 16px;
+        padding: 12px;
+    }
+
+    .main-content .hero {
+        padding: 16px;
+    }
+}
+
+
+/* Preserve larger clickable areas on touchscreens. */
+
+@media (pointer: coarse) {
+
+    .main-content .hero-actions a,
+    .sidebar nav a {
+        min-height: 44px;
+    }
+}
+
+
+/* END COMPACT DASHBOARD DENSITY */
+
+
+
+/* BEGIN EDUCATION LAYOUT */
+
+
+/* Education group headings */
+
+#education .education-group {
+
+    margin: 12px 0 4px;
+
+    color: var(--primary);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Vertical education list */
+
+#education .education-list {
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Compact rows matching Research Interests */
+
+#education .education-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* Remove unnecessary final separators */
+
+#education .education-row:last-child {
+
+    border-bottom: 0;
+}
+
+
+/* Separate academic and technical qualifications */
+
+#education .education-list + .education-group {
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 12px;
+
+    margin-top: 0;
+}
+
+
+/* Institutional logo container */
+
+#education .education-logo {
+
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+
+    place-items: center;
+}
+
+
+/* Original institutional logos */
+
+#education .education-logo img {
+
+    display: block;
+
+    width: 52px;
+    height: 52px;
+
+    object-fit: contain;
+
+    background: transparent;
+}
+
+
+/* Qualification text container */
+
+#education .education-text {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* Qualification title */
+
+#education .education-text h4 {
+
+    margin: 0 0 3px;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Consistent description typography */
+
+#education .education-text p {
+
+    margin: 0;
+
+    line-height: 1.5;
+
+    font-size: 14px;
+}
+
+
+/* Academic specialisation */
+
+#education .education-specialisation {
+
+    color: var(--primary);
+}
+
+
+/* University or awarding institution */
+
+#education .education-institution {
+
+    color: var(--muted);
+}
+
+
+/* Study period and training hours */
+
+#education .education-text .education-period {
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* Responsive mobile layout */
+
+@media (max-width: 760px) {
+
+    #education .education-row {
+
+        gap: 10px;
+    }
+
+    #education .education-logo {
+
+        flex-basis: 44px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    #education .education-logo img {
+
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* END EDUCATION LAYOUT */
+
+/* BEGIN ABOUT ME TYPOGRAPHY */
+
+.main-content section#about p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    text-align: left;
+    margin: 0;
+}
+
+/* Preserve the existing heading, font family and theme colours. */
+
+/* END ABOUT ME TYPOGRAPHY */
+
+/* BEGIN PROFESSIONAL EXPERIENCE LAYOUT */
+
+
+/* 01. Experience list */
+
+#experience .experience-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* 02. Experience rows */
+
+#experience .experience-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#experience .experience-row:first-child {
+    padding-top: 4px;
+}
+
+#experience .experience-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+
+/* 03. Position-based icons */
+
+#experience .experience-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    color: var(--primary);
+}
+
+#experience .experience-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+
+/* 04. Experience text container */
+
+#experience .experience-text {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+
+/* 05. Organisation name */
+
+#experience .experience-text h3 {
+    margin: 0 0 3px !important;
+    padding: 0;
+    color: var(--text);
+    font-size: 15px !important;
+    font-weight: 600;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* 06. General experience typography */
+
+#experience .experience-text p {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.45 !important;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+
+/* 07. Position */
+
+#experience .experience-text .experience-position {
+    color: var(--primary);
+    font-size: 14px !important;
+    font-weight: 500;
+}
+
+
+/* 08. Department and location */
+
+#experience .experience-text .experience-location {
+    color: var(--muted);
+    font-size: 13px !important;
+    font-weight: 400;
+}
+
+
+/* 09. Employment period */
+
+#experience .experience-text .experience-period {
+    color: var(--muted);
+    font-size: 12px !important;
+    font-weight: 400;
+}
+
+
+/* 10. Responsibilities */
+
+#experience .experience-text .experience-description {
+    margin-top: 6px !important;
+    color: var(--text);
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.45 !important;
+}
+
+
+/* 11. Optional record links */
+
+#experience .experience-text .experience-link {
+    margin-top: 6px !important;
+    font-size: 13px !important;
+}
+
+
+/* 12. Compact mobile layout */
+
+@media (max-width: 760px) {
+    #experience .experience-row {
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    #experience .experience-icon {
+        flex-basis: 20px;
+        width: 20px;
+        height: 20px;
+    }
+
+    #experience .experience-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+/* END PROFESSIONAL EXPERIENCE LAYOUT */
+
+/* BEGIN SCIENTIFIC PUBLICATION CATALOGUE */
+
+#publications .pub-year {
+    margin: 12px 0 4px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#publications .pub-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#publications .pub-icon {
+    flex: 0 0 22px;
+    color: var(--primary);
+    padding-top: 2px;
+}
+
+#publications .pub-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+#publications .pub-text {
+    flex: 1;
+    min-width: 0;
+}
+
+#publications .pub-title {
+    margin: 0 0 5px !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    font-weight: 600;
+}
+
+#publications .pub-title a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+#publications .pub-title a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+#publications .pub-reference,
+.publication-detail .pub-reference {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    font-weight: 400;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.pub-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.pub-action,
+.pub-citations {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--primary);
+}
+
+.pub-action {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pub-action:hover {
+    background: var(--surface-soft);
+}
+
+.pub-action svg,
+.pub-citations svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.pub-unavailable {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pub-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.publication-detail {
+    width: min(100% - 32px, 1050px);
+    margin: 24px auto;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+}
+
+.publication-detail .pub-back {
+    font-size: 14px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.publication-detail .pub-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 18px 0 10px;
+}
+
+.publication-detail h1 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.publication-detail p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.publication-detail .pub-authors {
+    color: var(--primary);
+}
+
+.publication-detail .pub-journal,
+.publication-detail .pub-date {
+    color: var(--muted);
+}
+
+.publication-detail .pub-detail-section {
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 18px;
+}
+
+.publication-detail .pub-detail-section h2 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pub-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pub-keyword {
+    background: var(--surface-soft);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .publication-detail {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        padding: 16px;
+    }
+
+    .publication-detail h1 {
+        font-size: 20px;
+    }
+
+    #publications .pub-row {
+        gap: 9px;
+    }
+}
+
+/* END SCIENTIFIC PUBLICATION CATALOGUE */
+
+/* BEGIN PUBLICATION ACTION REFINEMENT */
+
+
+/* Citation count remains on the left. */
+
+.pub-actions {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pub-actions .pub-citations {
+    order: -1;
+    padding: 6px 0;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+
+/* Compact publication buttons. */
+
+.pub-actions .pub-action {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.pub-actions .pub-copy {
+    cursor: pointer;
+}
+
+
+/* Full-text request control. */
+
+.pub-request {
+    position: relative;
+    max-width: 100%;
+}
+
+.pub-request summary {
+    display: inline-flex;
+    list-style: none;
+    cursor: pointer;
+}
+
+.pub-request summary::-webkit-details-marker {
+    display: none;
+}
+
+.pub-request summary::marker {
+    content: "";
+}
+
+
+/* Full-text request panel. */
+
+.pub-request-panel {
+    width: max-content;
+    max-width: min(320px, calc(100vw - 64px));
+
+    margin-top: 8px;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--surface);
+
+    box-sizing: border-box;
+}
+
+.pub-request-panel .pub-request-heading {
+    margin: 0 0 7px !important;
+
+    font-size: 13px !important;
+    font-weight: 600;
+    line-height: 1.4 !important;
+
+    color: var(--primary);
+}
+
+.pub-request-panel .pub-request-email {
+    margin: 0 0 10px !important;
+
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+
+    color: var(--text);
+
+    overflow-wrap: anywhere;
+
+    user-select: text;
+}
+
+.pub-request-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pub-request-actions .pub-action {
+    font-size: 11px;
+}
+
+
+/* Simplified citation source footer. */
+
+#publications .pub-footer {
+    justify-content: flex-start;
+    font-size: 12px;
+}
+
+
+/* Responsive mobile layout. */
+
+@media (max-width: 600px) {
+
+    .pub-actions {
+        gap: 6px;
+    }
+
+    .pub-actions .pub-action,
+    .pub-actions .pub-citations {
+        font-size: 11px;
+    }
+
+    .pub-request-panel {
+        max-width: min(260px, calc(100vw - 64px));
+    }
+}
+
+
+/* END PUBLICATION ACTION REFINEMENT */
+
+/* BEGIN PUBLICATION ABSTRACT STYLING */
+
+
+/* Research abstract container. */
+
+.publication-detail .pub-abstract {
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+
+/* Research abstract heading. */
+
+.publication-detail .pub-abstract h2 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* Compact and readable abstract paragraphs. */
+
+.publication-detail .pub-abstract p {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.5 !important;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+
+/* Structured abstract headings. */
+
+.publication-detail .pub-abstract strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+
+/* Remove unnecessary spacing after the final paragraph. */
+
+.publication-detail .pub-abstract p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* END PUBLICATION ABSTRACT STYLING */
+
+/* BEGIN SERVICES CONTACT LAYOUT */
+
+
+/* ==========================================================
+   01. Professional Services
+   ========================================================== */
+
+#services .psc-subheading {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#services .psc-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#services .psc-service-card {
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* Span the final card when the number of services is odd. */
+
+#services .psc-service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+#services .psc-service-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+#services .psc-service-card h4 {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#services .psc-service-card p {
+    margin: 0 !important;
+    color: var(--muted);
+    font-size: 13px !important;
+    font-weight: 400;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   02. Shared local icons
+   ========================================================== */
+
+#services .psc-icon,
+#contact .psc-icon {
+    display: inline-flex;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+#services .psc-icon svg,
+#contact .psc-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ==========================================================
+   03. Research Collaboration
+   ========================================================== */
+
+#services .psc-collaboration {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+#services .psc-collaboration-text {
+    flex: 1;
+    min-width: 0;
+}
+
+#services .psc-collaboration h3 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#services .psc-collaboration p {
+    margin: 0 !important;
+    color: var(--muted);
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   04. Contact introduction
+   ========================================================== */
+
+#contact .psc-contact-content {
+    min-width: 0;
+}
+
+#contact .psc-contact-intro {
+    margin: 0 0 14px !important;
+    color: var(--muted);
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.5 !important;
+}
+
+
+/* ==========================================================
+   05. Contact cards
+   ========================================================== */
+
+#contact .psc-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+#contact .psc-contact-card {
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+#contact .psc-contact-card-icon {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+#contact .psc-contact-card-icon svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+#contact .psc-contact-card h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#contact .psc-contact-card p {
+    margin: 0 !important;
+    color: var(--muted);
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   06. Professional email row
+   ========================================================== */
+
+#contact .psc-contact-email-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+#contact .psc-contact-email-address {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+#contact .psc-email-text {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    user-select: text;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   07. Copy email button
+   ========================================================== */
+
+#contact .psc-copy-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#contact .psc-copy-email svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+#contact .psc-copy-email:hover {
+    background: var(--surface-soft, var(--surface));
+    color: var(--primary);
+}
+
+#contact .psc-copy-email:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   08. Responsive mobile layout
+   ========================================================== */
+
+@media (max-width: 760px) {
+
+    #services .psc-service-grid,
+    #contact .psc-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #services .psc-service-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    #contact .psc-contact-card {
+        padding: 14px;
+    }
+
+    #contact .psc-contact-email-row {
+        gap: 10px;
+    }
+
+    #contact .psc-contact-email-address {
+        flex-basis: 100%;
+    }
+
+    #contact .psc-copy-email {
+        margin-left: auto;
+        min-height: 40px;
+    }
+}
+
+
+/* END SERVICES CONTACT LAYOUT */
+
+/* BEGIN TECHNICAL SKILLS LAYOUT */
+
+
+/* ==========================================================
+   01. Technical Skills grid
+   ========================================================== */
+
+#skills .ts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+}
+
+
+/* ==========================================================
+   02. Compact category cards
+   ========================================================== */
+
+#skills .ts-card {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* Full-width Statistical Analysis card. */
+
+#skills .ts-full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================================
+   03. Category title and icon
+   ========================================================== */
+
+#skills .ts-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#skills .ts-card-heading h3 {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0;
+    color: var(--text);
+    font-size: 14px !important;
+    font-weight: 600;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+#skills .ts-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+
+#skills .ts-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ==========================================================
+   04. Compact technical skill labels
+   ========================================================== */
+
+#skills .ts-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+}
+
+#skills .ts-label {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 7px;
+    background: var(--surface-soft, var(--surface));
+    background: color-mix(
+        in srgb,
+        var(--primary) 10%,
+        var(--surface)
+    );
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 12px !important;
+    font-weight: 400;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   05. Responsive mobile layout
+   ========================================================== */
+
+@media (max-width: 760px) {
+
+    #skills .ts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    #skills .ts-full-width {
+        grid-column: auto;
+    }
+
+    #skills .ts-card {
+        padding: 10px;
+    }
+
+    #skills .ts-labels {
+        gap: 4px;
+    }
+}
+
+
+/* END TECHNICAL SKILLS LAYOUT */
+
+/* BEGIN PROFESSIONAL FOOTER */
+
+
+/* ==========================================================
+   01. Main footer container
+   ========================================================== */
+
+footer.professional-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 16px 8px 12px;
+    color: var(--muted);
+    background: transparent;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   02. Professional name
+   ========================================================== */
+
+footer.professional-footer .pf-name {
+    margin: 0 !important;
+    padding: 0;
+    color: var(--primary);
+    font-size: 14px !important;
+    font-weight: 600;
+    line-height: 1.4 !important;
+}
+
+
+/* ==========================================================
+   03. Professional domains
+   ========================================================== */
+
+footer.professional-footer .pf-domains {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+footer.professional-footer .pf-domain {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   04. Professional domain icons
+   ========================================================== */
+
+footer.professional-footer .pf-domain svg {
+    display: block;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    color: var(--primary);
+}
+
+
+/* ==========================================================
+   05. Domain separators
+   ========================================================== */
+
+footer.professional-footer .pf-separator {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    opacity: 0.65;
+}
+
+
+/* ==========================================================
+   06. Copyright notice
+   ========================================================== */
+
+footer.professional-footer .pf-copyright {
+    margin: 0 !important;
+    padding: 0;
+    color: var(--muted);
+    font-size: 11px !important;
+    font-weight: 400;
+    line-height: 1.4 !important;
+}
+
+
+/* ==========================================================
+   07. Responsive mobile layout
+   ========================================================== */
+
+@media (max-width: 760px) {
+
+    footer.professional-footer {
+        gap: 7px;
+        padding: 14px 6px 10px;
+    }
+
+    footer.professional-footer .pf-domains {
+        gap: 7px;
+    }
+}
+
+
+/* On smaller screens, allow domain labels to wrap naturally. */
+
+@media (max-width: 480px) {
+
+    footer.professional-footer .pf-domains {
+        column-gap: 12px;
+        row-gap: 6px;
+    }
+
+    footer.professional-footer .pf-separator {
+        display: none;
+    }
+
+    footer.professional-footer .pf-domain {
+        font-size: 11px;
+    }
+
+    footer.professional-footer .pf-name {
+        font-size: 13px !important;
+    }
+}
+
+
+/* END PROFESSIONAL FOOTER */

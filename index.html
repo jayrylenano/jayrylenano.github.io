@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==================================================
+         01. PAGE CONFIGURATION
+         ================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Jayryl Doma Enano — Licensed Agriculturist | Agricultural Technologist | Agricultural Data Analyst | Researcher. Advancing agriculture through science, technology and data-driven innovation."
+    >
+
+    <meta name="author" content="Jayryl Doma Enano">
+
+    <meta name="color-scheme" content="light dark">
+
+    <title>Jayryl Doma Enano | Licensed Agriculturist | Agricultural Technologist | Agricultural Data Analyst | Researcher</title>
+
+
+    <!-- ==================================================
+         02. APPEARANCE PREFERENCE
+         ================================================== -->
+
+    <script>
+        (() => {
+            const storageKey = "portfolio-theme";
+
+            const validThemes = [
+                "system",
+                "light",
+                "dark"
+            ];
+
+            const root = document.documentElement;
+
+            let preference = "system";
+
+            // Retrieve the saved appearance preference.
+
+            try {
+                const saved = localStorage.getItem(storageKey);
+
+                if (validThemes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Continue when browser storage is unavailable.
+            }
+
+            // Apply the selected appearance.
+
+            function applyTheme(theme) {
+                if (theme === "system") {
+                    root.removeAttribute("data-theme");
+                } else {
+                    root.dataset.theme = theme;
+                }
+            }
+
+            applyTheme(preference);
+
+            document.addEventListener("DOMContentLoaded", () => {
+
+                // Initialise the appearance selector.
+
+                const control = document.getElementById(
+                    "theme-control"
+                );
+
+                const selector = document.getElementById(
+                    "theme-selector"
+                );
+
+                if (control && selector) {
+
+                    selector.value = preference;
+
+                    control.hidden = false;
+
+                    selector.addEventListener("change", () => {
+
+                        if (!validThemes.includes(selector.value)) {
+                            return;
+                        }
+
+                        preference = selector.value;
+
+                        applyTheme(preference);
+
+                        try {
+                            localStorage.setItem(
+                                storageKey,
+                                preference
+                            );
+                        } catch {
+                            // Theme selection remains functional.
+                        }
+
+                    });
+
+                }
+
+                // Separate professional designation and roles.
+                // Information remains editable in profile.json.
+
+                const identity = document.getElementById(
+                    "professional-identity"
+                );
+
+                if (identity) {
+
+                    const parts = identity.textContent
+                        .split("|")
+                        .map(part => part.trim())
+                        .filter(Boolean);
+
+                    if (parts.length > 1) {
+
+                        const designation = document.createElement(
+                            "span"
+                        );
+
+                        designation.className =
+                            "professional-designation";
+
+                        designation.textContent = parts[0];
+
+                        const roles = document.createElement(
+                            "span"
+                        );
+
+                        roles.className = "professional-roles";
+
+                        roles.textContent = parts
+                            .slice(1)
+                            .join(" | ");
+
+                        identity.replaceChildren(
+                            designation,
+                            roles
+                        );
+
+                    }
+
+                }
+
+            });
+
+        })();
+    </script>
+
+
+    <!-- ==================================================
+         03. STYLESHEET AND WEBSITE ICON
+         ================================================== -->
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%2328473E'/%3E%3Cpath%20d='M16%2046V34H24V46ZM28%2046V25H36V46ZM40%2046V15H48V46Z'%20fill='%23D3BF91'/%3E%3C/svg%3E"
+    >
+
+    
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jayrylenano.github.io/">
+</head>
+
+
+<body>
+
+    <!-- ==================================================
+         04. ACCESSIBILITY
+         ================================================== -->
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    <!-- ==================================================
+         05. MAIN WEBSITE LAYOUT
+         ================================================== -->
+
+    <div class="portfolio-layout">
+
+
+        <!-- ==============================================
+             06. PROFESSIONAL SIDEBAR
+             ============================================== -->
+
+        <aside class="sidebar">
+
+            <div class="identity">
+
+                <!-- Temporary profile photograph placeholder -->
+
+                <div class="avatar"><img src="jayryl-doma-enano.webp" alt="Professional academic portrait of Jayryl Doma Enano, Licensed Agriculturist and Agricultural Data Analyst." decoding="async"></div>
+
+
+                <!-- Professional name -->
+
+                <h1 class="profile-name">
+                    Jayryl Doma Enano
+                </h1>
+
+
+                <!-- Professional designation and roles -->
+
+                <p
+                    class="professional-title"
+                    id="professional-identity"
+                >
+                    Licensed Agriculturist | Agricultural Technologist | Agricultural Data Analyst | Researcher
+                </p>
+
+
+                <!-- Optional professional location -->
+
+                <p class="location"></p>
+
+            </div>
+
+
+            <!-- ==========================================
+                 07. RESEARCHER PROFILE ICONS
+                 ========================================== -->
+
+            <div class="researcher-links" role="group" aria-label="Researcher profiles and contact"><a class="researcher-icon" href="https://orcid.org/0009-0008-0443-3395" aria-label="ORCID (opens in a new tab)" title="ORCID" target="_blank" rel="noopener noreferrer"><span class="researcher-symbol" aria-hidden="true"><span class="orcid-mark" aria-hidden="true">iD</span></span><span class="researcher-label">ORCID</span></a><a class="researcher-icon" href="https://www.scopus.com/authid/detail.uri?authorId=60056575800" aria-label="Scopus (opens in a new tab)" title="Scopus" target="_blank" rel="noopener noreferrer"><span class="researcher-symbol" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span><span class="researcher-label">Scopus</span></a><a class="researcher-icon" href="https://scholar.google.com/citations?user=mYygzzsAAAAJ&amp;hl=en" aria-label="Google Scholar (opens in a new tab)" title="Google Scholar" target="_blank" rel="noopener noreferrer"><span class="researcher-symbol" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 9l10-6 10 6-10 6z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 9v7"/></svg></span><span class="researcher-label">Scholar</span></a><button type="button" id="email-popup-trigger" class="researcher-icon researcher-email-trigger" popovertarget="email-address-popup" aria-label="Show professional email address" title="Show email address"><span class="researcher-symbol" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="researcher-label">Email</span></button><div id="email-address-popup" class="email-popup" popover="auto" role="dialog" aria-label="Professional email address" onbeforetoggle="const popup = this;
+
+if (event.newState === &quot;open&quot;) {
+
+    const trigger = document.getElementById(
+        &quot;email-popup-trigger&quot;
+    );
+
+    const positionPopup = () =&gt; {
+
+        const rect = trigger.getBoundingClientRect();
+
+        const viewportWidth =
+            document.documentElement.clientWidth;
+
+        const viewportHeight =
+            document.documentElement.clientHeight;
+
+        const gap = 8;
+
+        const margin = 8;
+
+        const popupWidth = Math.min(
+            252,
+            viewportWidth - margin * 2
+        );
+
+        const desiredLeft =
+            rect.left + rect.width / 2 - popupWidth / 2;
+
+        const left = Math.max(
+            margin,
+            Math.min(
+                desiredLeft,
+                viewportWidth - popupWidth - margin
+            )
+        );
+
+        popup.style.width = popupWidth + &quot;px&quot;;
+
+        popup.style.left = left + &quot;px&quot;;
+
+        popup.style.right = &quot;auto&quot;;
+
+        popup.style.maxHeight = &quot;none&quot;;
+
+        const popupHeight = popup.offsetHeight || 84;
+
+        const availableAbove = Math.max(
+            0,
+            rect.top - gap - margin
+        );
+
+        const availableBelow = Math.max(
+            0,
+            viewportHeight - rect.bottom - gap - margin
+        );
+
+        if (
+            availableAbove &gt;= popupHeight ||
+            availableAbove &gt;= availableBelow
+        ) {
+
+            popup.style.top = &quot;auto&quot;;
+
+            popup.style.bottom =
+                (viewportHeight - rect.top + gap) + &quot;px&quot;;
+
+            popup.style.maxHeight =
+                availableAbove + &quot;px&quot;;
+
+        } else {
+
+            popup.style.bottom = &quot;auto&quot;;
+
+            popup.style.top =
+                (rect.bottom + gap) + &quot;px&quot;;
+
+            popup.style.maxHeight =
+                availableBelow + &quot;px&quot;;
+        }
+    };
+
+    if (popup.positionController) {
+        popup.positionController.abort();
+    }
+
+    const controller = new AbortController();
+
+    popup.positionController = controller;
+
+    positionPopup();
+
+    window.addEventListener(
+        &quot;resize&quot;,
+        positionPopup,
+        {signal: controller.signal}
+    );
+
+    window.addEventListener(
+        &quot;scroll&quot;,
+        positionPopup,
+        {
+            capture: true,
+            signal: controller.signal
+        }
+    );
+
+    window.requestAnimationFrame(() =&gt; {
+        if (popup.matches(&quot;:popover-open&quot;)) {
+            positionPopup();
+        }
+    });
+
+} else {
+
+    if (popup.positionController) {
+        popup.positionController.abort();
+        popup.positionController = null;
+    }
+
+    const status = document.getElementById(
+        &quot;email-copy-status&quot;
+    );
+
+    if (status) {
+        status.textContent = &quot;&quot;;
+    }
+}"><div class="email-address-container"><input type="text" id="professional-email-address" class="email-popup-address" aria-label="Professional email address" value="jayryl.enano@cbsua.edu.ph" readonly></div><button type="button" class="email-copy-button" onclick="const field = document.getElementById(
+    &quot;professional-email-address&quot;
+);
+
+const popup = document.getElementById(
+    &quot;email-address-popup&quot;
+);
+
+const trigger = document.getElementById(
+    &quot;email-popup-trigger&quot;
+);
+
+const status = document.getElementById(
+    &quot;email-copy-status&quot;
+);
+
+const closePopup = () =&gt; {
+
+    status.textContent = &quot;&quot;;
+
+    if (popup.matches(&quot;:popover-open&quot;)) {
+        popup.hidePopover();
+    }
+
+    trigger.focus({preventScroll: true});
+};
+
+const fallback = () =&gt; {
+
+    field.focus();
+
+    field.select();
+
+    field.setSelectionRange(
+        0,
+        field.value.length
+    );
+
+    try {
+
+        if (document.execCommand(&quot;copy&quot;)) {
+            closePopup();
+            return;
+        }
+
+    } catch (error) {
+        console.warn(&quot;Clipboard access unavailable.&quot;);
+    }
+
+    status.textContent =
+        &quot;Email selected. Press Ctrl+C or use Copy.&quot;;
+};
+
+if (
+    navigator.clipboard &amp;&amp;
+    window.isSecureContext
+) {
+
+    navigator.clipboard.writeText(field.value)
+        .then(closePopup)
+        .catch(fallback);
+
+} else {
+
+    fallback();
+}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="copy-button-label">Copy email address</span></button><p id="email-copy-status" class="email-copy-status" role="status" aria-live="polite"></p></div></div>
+
+
+            <!-- ==========================================
+                 08. PORTFOLIO NAVIGATION
+                 ========================================== -->
+
+            <nav aria-label="Portfolio navigation">
+                <a href="#about">About Me</a>
+                <a href="#research-interests">Research Interests</a>
+                <a href="#publications">Scientific Publications</a>
+                <a href="#services">Professional Services &amp; Research Collaboration</a>
+                <a href="#skills">Technical Skills</a>
+                <a href="#experience">Professional Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+
+            <!-- ==========================================
+                 09. APPEARANCE SELECTOR
+                 ========================================== -->
+
+            <div
+                class="theme-control"
+                id="theme-control"
+                hidden
+            >
+
+                <label for="theme-selector">
+                    Appearance
+                </label>
+
+                <select
+                    id="theme-selector"
+                    name="theme"
+                >
+
+                    <option value="system">
+                        System default
+                    </option>
+
+                    <option value="light">
+                        Light mode
+                    </option>
+
+                    <option value="dark">
+                        Dark mode
+                    </option>
+
+                </select>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==============================================
+             10. MAIN PROFESSIONAL CONTENT
+             ============================================== -->
+
+        <main
+            class="main-content"
+            id="main-content"
+            tabindex="-1"
+        >
+
+
+            <!-- ==========================================
+                 11. PROFESSIONAL HERO
+                 ========================================== -->
+
+            <header class="hero">
+
+                <p class="eyebrow">
+                    AGRICULTURAL TECHNOLOGY / RESEARCH / DATA ANALYTICS
+                </p>
+
+                <h2>
+                    Advancing agriculture through science, technology and data-driven innovation.
+                </h2>
+
+                <p class="hero-description">
+                    Integrating agricultural research,
+                    computational approaches and
+                    modern technologies to address crop production
+                    and plant health challenges.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#services" class="primary-button">
+                     Work with Me
+                     </a>
+
+                  <a href="#contact" class="secondary-button">
+                   Contact Me
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==========================================
+                 12. RESEARCH IMPACT DASHBOARD
+                 ========================================== -->
+
+            <section
+                class="research-impact"
+                id="research-impact"
+                aria-labelledby="research-impact-heading"
+            >
+
+                <h2 id="research-impact-heading">
+                    Research Impact
+                </h2>
+
+                <div class="statistics">
+
+                    <div class="stat-card">
+
+                        <strong>
+                            3
+                        </strong>
+
+                        <span>
+                            Publications
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong>
+                            1
+                        </strong>
+
+                        <span>
+                            Citations
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong>
+                            1
+                        </strong>
+
+                        <span>
+                            h-index
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Research source and synchronisation status -->
+
+                <p class="metrics-source">
+                    Data source: OpenAlex (indexed works)
+                </p>
+
+            </section>
+
+
+            <!-- ==========================================
+                 13. RESEARCH INTERESTS
+                 ========================================== -->
+
+
+
+            <!-- ==========================================
+                 14. ABOUT ME
+                 ========================================== -->
+
+            <section id="about">
+
+                <h2>
+                    About Me
+                </h2>
+
+                <p>
+                    I am a Licensed Agriculturist and faculty member at the College of Agriculture and Natural Resources, Central Bicol State University of Agriculture, Philippines. My disciplinary background is in Agricultural Technology and Plant Protection. I am currently pursuing a PhD in Agricultural Technology at Universiti Putra Malaysia, specializing in Precision Agriculture. My research focuses on plant disease detection and management, agricultural sensing, technology development, and data analytics to support crop health, productivity, and evidence-based agricultural management.
+                </p>
+
+            </section>
+            <section id="research-interests"><h2>Research Interests</h2><ul class="research-interest-list"><li class="research-interest-row"><span class="research-interest-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4z"/><path d="m7 3 4 4-4 4-4-4z M17 13l4 4-4 4-4-4z"/><path d="m11 11-2-2 M15 15l2 2 M3 15a6 6 0 0 1 6 6"/></svg></span><div class="research-interest-text"><h3>Precision Agriculture</h3><p>Agricultural sensing, spatial analytics and data-driven technologies for precision crop management.</p></div></li><li class="research-interest-row"><span class="research-interest-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9 M12 16C5 16 3 12 3 7c6 0 9 3 9 9"/><path d="M12 12c0-6 3-9 9-9 0 6-3 9-9 9 M7 21h10"/></svg></span><div class="research-interest-text"><h3>Crop Health and Productivity</h3><p>Crop physiological assessment, health monitoring and technology-driven productivity optimisation.</p></div></li><li class="research-interest-row"><span class="research-interest-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="5" height="8" rx="1"/><path d="M9 3V1 M12 3V1 M10 11v3 M6 15h7"/><path d="M13 8c5 0 7 3 7 7a6 6 0 0 1-6 6H4 M3 22h19"/></svg></span><div class="research-interest-text"><h3>Plant Pathology</h3><p>Plant disease detection, assessment, epidemiology and technology-assisted disease management.</p></div></li></ul></section>
+
+
+            <!-- ==========================================
+                 15. GENERATED PROFESSIONAL SECTIONS
+                 ========================================== -->
+
+            <section id="publications"><h2>Scientific Publications</h2><h3 class="pub-year">2026</h3><article class="pub-row"><span class="pub-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><div class="pub-text"><h3 class="pub-title"><a href="publications/catalogue/article-dbc5a957b3d32b3b18e00a1b.html">Carrageenan Plant Growth Promoter Improves Tomato Production Under Wet-Season Cropping</a></h3><p class="pub-reference">Balderas, M. B., &amp; Enano, J. D. (2026). Carrageenan Plant Growth Promoter Improves Tomato Production Under Wet-Season Cropping. <em>Annals of Tropical Research, 48</em>(2), 69–86. <a href="https://doi.org/10.32945/atr4826.2026" target="_blank" rel="noopener noreferrer">https://doi.org/10.32945/atr4826.2026</a></p><div class="pub-actions"><span class="pub-citations" title="OpenAlex | Last verified: 2026-12-26"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h6v8H4zM14 11h6v8h-6z"/><path d="M4 11c0-4 2-6 6-6M14 11c0-4 2-6 6-6"/></svg> Citations: 0</span><a class="pub-action pub-pdf" href="https://atr.vsu.edu.ph/index.php/ATR/article/view/1127/919" target="_blank" rel="noopener noreferrer" title="Open the authorized full-text copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v4h16v-4"/></svg> PDF</a><button type="button" class="pub-action pub-copy" data-citation="Balderas, M. B., &amp; Enano, J. D. (2026). Carrageenan Plant Growth Promoter Improves Tomato Production Under Wet-Season Cropping. Annals of Tropical Research, 48(2), 69–86. https://doi.org/10.32945/atr4826.2026" data-citation-html="Balderas, M. B., &amp;amp; Enano, J. D. (2026). Carrageenan Plant Growth Promoter Improves Tomato Production Under Wet-Season Cropping. &lt;em&gt;Annals of Tropical Research, 48&lt;/em&gt;(2), 69–86. &lt;a href=&quot;https://doi.org/10.32945/atr4826.2026&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;https://doi.org/10.32945/atr4826.2026&lt;/a&gt;" onclick="const button=this;const plain=button.dataset.citation;const rich=button.dataset.citationHtml;const label=button.querySelector(&#x27;span&#x27;);const copied=()=&gt;{label.textContent=&#x27;Copied&#x27;;setTimeout(()=&gt;{label.textContent=&#x27;Copy APA&#x27;;},1800);};const manual=()=&gt;{window.prompt(&#x27;Copy APA reference:&#x27;,plain);};const copyPlain=()=&gt;{if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(plain).then(copied).catch(manual);}else{manual();}};if(navigator.clipboard&amp;&amp;window.isSecureContext&amp;&amp;typeof ClipboardItem!==&#x27;undefined&#x27;&amp;&amp;typeof navigator.clipboard.write===&#x27;function&#x27;){try{const item=new ClipboardItem({&#x27;text/plain&#x27;:new Blob([plain],{type:&#x27;text/plain&#x27;}),&#x27;text/html&#x27;:new Blob([rich],{type:&#x27;text/html&#x27;})});navigator.clipboard.write([item]).then(copied).catch(copyPlain);}catch(error){copyPlain();}}else{copyPlain();}" title="Copy complete APA 7 reference"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg> <span>Copy APA</span></button></div></div></article><article class="pub-row"><span class="pub-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><div class="pub-text"><h3 class="pub-title"><a href="publications/catalogue/article-bfe610620a8dc682b79ce67a.html">Radiation-modified carrageenan and vermicompost tea improve stress tolerance and yield of tomato under wet cropping season</a></h3><p class="pub-reference">Enano, J. D., &amp; Balderas, M. B. (2026). Radiation-modified carrageenan and vermicompost tea improve stress tolerance and yield of tomato under wet cropping season. <em>International Journal of Vegetable Science, 32</em>(3), 426–442. <a href="https://doi.org/10.1080/19315260.2026.2614341" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/19315260.2026.2614341</a></p><div class="pub-actions"><span class="pub-citations" title="OpenAlex | Last verified: 2026-12-26"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h6v8H4zM14 11h6v8h-6z"/><path d="M4 11c0-4 2-6 6-6M14 11c0-4 2-6 6-6"/></svg> Citations: 1</span><details class="pub-request"><summary class="pub-action"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Request Full Text</summary><div class="pub-request-panel"><p class="pub-request-heading">Request a copy from the author</p><p class="pub-request-email">jayryl.enano@cbsua.edu.ph</p><div class="pub-request-actions"><button type="button" class="pub-action" data-email="jayryl.enano@cbsua.edu.ph" onclick="const button=this;const email=button.dataset.email;const label=button.querySelector(&#x27;span&#x27;);const copied=()=&gt;{label.textContent=&#x27;Copied&#x27;;setTimeout(()=&gt;{label.textContent=&#x27;Copy email&#x27;;},1800);};const fallback=()=&gt;{window.prompt(&#x27;Copy email address:&#x27;,email);};if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(email).then(copied).catch(fallback);}else{fallback();}" title="Copy professional email address"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg> <span>Copy email</span></button></div></div></details><button type="button" class="pub-action pub-copy" data-citation="Enano, J. D., &amp; Balderas, M. B. (2026). Radiation-modified carrageenan and vermicompost tea improve stress tolerance and yield of tomato under wet cropping season. International Journal of Vegetable Science, 32(3), 426–442. https://doi.org/10.1080/19315260.2026.2614341" data-citation-html="Enano, J. D., &amp;amp; Balderas, M. B. (2026). Radiation-modified carrageenan and vermicompost tea improve stress tolerance and yield of tomato under wet cropping season. &lt;em&gt;International Journal of Vegetable Science, 32&lt;/em&gt;(3), 426–442. &lt;a href=&quot;https://doi.org/10.1080/19315260.2026.2614341&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;https://doi.org/10.1080/19315260.2026.2614341&lt;/a&gt;" onclick="const button=this;const plain=button.dataset.citation;const rich=button.dataset.citationHtml;const label=button.querySelector(&#x27;span&#x27;);const copied=()=&gt;{label.textContent=&#x27;Copied&#x27;;setTimeout(()=&gt;{label.textContent=&#x27;Copy APA&#x27;;},1800);};const manual=()=&gt;{window.prompt(&#x27;Copy APA reference:&#x27;,plain);};const copyPlain=()=&gt;{if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(plain).then(copied).catch(manual);}else{manual();}};if(navigator.clipboard&amp;&amp;window.isSecureContext&amp;&amp;typeof ClipboardItem!==&#x27;undefined&#x27;&amp;&amp;typeof navigator.clipboard.write===&#x27;function&#x27;){try{const item=new ClipboardItem({&#x27;text/plain&#x27;:new Blob([plain],{type:&#x27;text/plain&#x27;}),&#x27;text/html&#x27;:new Blob([rich],{type:&#x27;text/html&#x27;})});navigator.clipboard.write([item]).then(copied).catch(copyPlain);}catch(error){copyPlain();}}else{copyPlain();}" title="Copy complete APA 7 reference"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg> <span>Copy APA</span></button></div></div></article><h3 class="pub-year">2025</h3><article class="pub-row"><span class="pub-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><div class="pub-text"><h3 class="pub-title"><a href="publications/catalogue/article-71fa8006870ac892a21ff163.html">Yield and postharvest response of ‘Rosanna’ tomato to radiation-modified carrageenan and vermicompost tea</a></h3><p class="pub-reference">Enano, J. D., &amp; Balderas, M. B. (2025). Yield and postharvest response of ‘Rosanna’ tomato to radiation-modified carrageenan and vermicompost tea. <em>Asian Journal of Agriculture, 9</em>(2), 339–348. <a href="https://doi.org/10.13057/asianjagric/g090201" target="_blank" rel="noopener noreferrer">https://doi.org/10.13057/asianjagric/g090201</a></p><div class="pub-actions"><span class="pub-citations" title="OpenAlex | Last verified: 2026-12-26"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h6v8H4zM14 11h6v8h-6z"/><path d="M4 11c0-4 2-6 6-6M14 11c0-4 2-6 6-6"/></svg> Citations: 0</span><a class="pub-action pub-pdf" href="https://smujo.id/aja/article/download/21496/8769/1178628" target="_blank" rel="noopener noreferrer" title="Open the authorized full-text copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v4h16v-4"/></svg> PDF</a><button type="button" class="pub-action pub-copy" data-citation="Enano, J. D., &amp; Balderas, M. B. (2025). Yield and postharvest response of ‘Rosanna’ tomato to radiation-modified carrageenan and vermicompost tea. Asian Journal of Agriculture, 9(2), 339–348. https://doi.org/10.13057/asianjagric/g090201" data-citation-html="Enano, J. D., &amp;amp; Balderas, M. B. (2025). Yield and postharvest response of ‘Rosanna’ tomato to radiation-modified carrageenan and vermicompost tea. &lt;em&gt;Asian Journal of Agriculture, 9&lt;/em&gt;(2), 339–348. &lt;a href=&quot;https://doi.org/10.13057/asianjagric/g090201&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;https://doi.org/10.13057/asianjagric/g090201&lt;/a&gt;" onclick="const button=this;const plain=button.dataset.citation;const rich=button.dataset.citationHtml;const label=button.querySelector(&#x27;span&#x27;);const copied=()=&gt;{label.textContent=&#x27;Copied&#x27;;setTimeout(()=&gt;{label.textContent=&#x27;Copy APA&#x27;;},1800);};const manual=()=&gt;{window.prompt(&#x27;Copy APA reference:&#x27;,plain);};const copyPlain=()=&gt;{if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(plain).then(copied).catch(manual);}else{manual();}};if(navigator.clipboard&amp;&amp;window.isSecureContext&amp;&amp;typeof ClipboardItem!==&#x27;undefined&#x27;&amp;&amp;typeof navigator.clipboard.write===&#x27;function&#x27;){try{const item=new ClipboardItem({&#x27;text/plain&#x27;:new Blob([plain],{type:&#x27;text/plain&#x27;}),&#x27;text/html&#x27;:new Blob([rich],{type:&#x27;text/html&#x27;})});navigator.clipboard.write([item]).then(copied).catch(copyPlain);}catch(error){copyPlain();}}else{copyPlain();}" title="Copy complete APA 7 reference"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg> <span>Copy APA</span></button></div></div></article><div class="pub-footer"><span>Citation source: OpenAlex</span></div></section>
+<section id="services"><h2>Professional Services &amp; Research Collaboration</h2><h3 class="psc-subheading">Professional Services</h3><div class="psc-service-grid"><article class="psc-service-card"><div class="psc-service-card-heading"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4C10.6 10.2 11.3 11.6 12 13"/><path d="M3 4c3 0 5.5.7 7 2.5"/><path d="M3 4c0 5 2.5 8 9 8"/><path d="M12 10c0-4.5 3-7 9-7 0 6-3 9-9 9"/></svg></span><h4>Crop Production and Health Assessment</h4></div><p>Crop growth, yield, physiological performance, plant health and disease assessment.</p></article><article class="psc-service-card"><div class="psc-service-card-heading"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="4"/><circle cx="19" cy="18" r="2.5"/><path d="M7 17h.01M19 18h.01"/><path d="M7 13V4h6l3 9"/><path d="M5 4h10M7 8h7"/><path d="M11 17h5"/><path d="M16 15v-3h4l2 3v3"/><path d="M18 12V7"/></svg></span><h4>Farm Planning and Development</h4></div><p>Site assessment, farm layout, crop production planning and resource management.</p></article><article class="psc-service-card"><div class="psc-service-card-heading"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l5-5 4 4 5-8"/><path d="M17 7h4v4"/></svg></span><h4>Agricultural Data Analysis</h4></div><p>Experimental data analysis, statistical modelling and interpretation of agricultural datasets.</p></article><article class="psc-service-card"><div class="psc-service-card-heading"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg></span><h4>Geospatial and Spatial Data Analysis</h4></div><p>GIS mapping, spatial variability analysis, geostatistics and spatial prediction.</p></article><article class="psc-service-card"><div class="psc-service-card-heading"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="9"/><rect x="12" y="8" width="3" height="13"/><rect x="17" y="4" width="3" height="17"/></svg></span><h4>Scientific Data Visualization</h4></div><p>Publication-quality figures, statistical graphs, scientific tables, thematic maps and dashboards.</p></article></div><div class="psc-collaboration"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12 4-6 4 2 3-2 5 1 4 5-3 3-5-4-3 3a2 2 0 0 1-3-3l3-3"/><path d="M6 14l6 6 2-1 2-2 2-2"/><path d="M2 12l3 3M22 12l-3 3"/></svg></span><div class="psc-collaboration-text"><h3>Research Collaboration</h3><p>Collaborative research in precision agriculture, crop health and productivity, plant pathology, agricultural sensing and technology development.</p></div></div></section>
+<section id="skills"><h2>Technical Skills</h2><div class="ts-grid"><article class="ts-card"><div class="ts-card-heading"><span class="ts-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/></svg></span><h3>Programming &amp; Data Analytics</h3></div><ul class="ts-labels"><li class="ts-label">Python</li><li class="ts-label">Visual Studio Code</li><li class="ts-label">pandas</li><li class="ts-label">NumPy</li></ul></article><article class="ts-card"><div class="ts-card-heading"><span class="ts-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg></span><h3>Geospatial Analysis &amp; GIS</h3></div><ul class="ts-labels"><li class="ts-label">ArcGIS Pro</li><li class="ts-label">GS+</li><li class="ts-label">Spatial Mapping</li></ul></article><article class="ts-card ts-full-width"><div class="ts-card-heading"><span class="ts-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V14M8 20V10M13 20V13M18 20V6"/><path d="m3 10 5-5 5 4 8-8"/><path d="M17 1h4v4"/></svg></span><h3>Statistical Analysis &amp; Predictive Modelling</h3></div><ul class="ts-labels"><li class="ts-label">ANOVA</li><li class="ts-label">Regression Analysis</li><li class="ts-label">Correlation Analysis</li><li class="ts-label">Mixed-Effects Models</li><li class="ts-label">Temporal Analysis</li><li class="ts-label">Machine Learning</li></ul></article><article class="ts-card"><div class="ts-card-heading"><span class="ts-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="m7 11-4-4 4-4 4 4"/><path d="m13 17 4 4 4-4-4-4"/><path d="m14 6 4-4 4 4-4 4"/><path d="m6 14-4 4 4 4 4-4"/></svg></span><h3>Agricultural Sensing</h3></div><ul class="ts-labels"><li class="ts-label">Spectral Reflectance Sensing</li><li class="ts-label">Fluorescence Sensing</li></ul></article><article class="ts-card"><div class="ts-card-heading"><span class="ts-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20v-9"/><path d="M12 14C5 14 3 9 3 5c6 0 9 3 9 9Z"/><path d="M12 10c0-5 4-8 9-8 0 5-3 8-9 8Z"/></svg></span><h3>Crop Production &amp; Plant Health</h3></div><ul class="ts-labels"><li class="ts-label">Crop Growth Assessment</li><li class="ts-label">Plant Disease Assessment</li><li class="ts-label">Crop Physiology</li><li class="ts-label">Yield Evaluation</li></ul></article></div></section>
+<section id="experience"><h2>Professional Experience</h2><ul class="experience-list"><li class="experience-row"><span class="experience-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></span><div class="experience-text"><h3>Central Bicol State University of Agriculture</h3><p class="experience-position">Faculty Member</p><p class="experience-location">College of Agriculture and Natural Resources</p><p class="experience-location">Pili, Philippines</p><p class="experience-period">January 2022 – Present</p><p class="experience-description">Engaged in academic instruction and the implementation of research and agricultural extension projects. Served as the University Greenhouse Project Manager and Chairperson of the Bachelor of Agricultural Technology (BAT) Program.</p></div></li><li class="experience-row"><span class="experience-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 10h6M9 14h6M9 18h6"/></svg></span><div class="experience-text"><h3>Sonrisa Farm</h3><p class="experience-position">Assistant Farm Supervisor</p><p class="experience-location">Magarao, Philippines</p><p class="experience-period">June 2018 – December 2020</p><p class="experience-description">Oversaw day-to-day farm operations, monitored crop production, supervised farm workers, maintained farm records, ensured compliance with production and quality standards, and facilitated farm school operations.</p></div></li><li class="experience-row"><span class="experience-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 4h4a5 5 0 0 1 5 5a5 5 0 0 1 5-5h4v15h-4a5 5 0 0 0-5 2a5 5 0 0 0-5-2H3Z"/></svg></span><div class="experience-text"><h3>Costales Nature Farm</h3><p class="experience-position">Agricultural Intern</p><p class="experience-location">Laguna, Philippines</p><p class="experience-period">November 2017 – February 2018</p><p class="experience-description">Participated in crop production activities, including land preparation, planting, fertilization, irrigation, nursery management, harvesting, and postharvest handling of lettuce and herbs. Assisted in swine production, farm record-keeping, and guided farm tours.</p></div></li><li class="experience-row"><span class="experience-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 4h4a5 5 0 0 1 5 5a5 5 0 0 1 5-5h4v15h-4a5 5 0 0 0-5 2a5 5 0 0 0-5-2H3Z"/></svg></span><div class="experience-text"><h3>Department of Agriculture</h3><p class="experience-position">Agricultural Intern</p><p class="experience-location">Regional Dairy Production and Technology Center</p><p class="experience-location">Sorsogon, Philippines</p><p class="experience-period">November 2015 – March 2016</p><p class="experience-description">Participated in the production and management of forage, vegetable, and agronomic crops. Assisted in dairy cattle production and herd management, including pasture management, feeding, barn sanitation and maintenance, animal health management, and milking operations.</p></div></li></ul></section>
+<section id="education"><h2>Education</h2><h3 class="education-group">Academic Qualifications</h3><ul class="education-list"><li class="education-row"><span class="education-logo"><img src="institution-logos/upm.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span><div class="education-text"><h4>Doctor of Philosophy in Agricultural Technology</h4><p class="education-specialisation">Precision Agriculture</p><p class="education-institution">Universiti Putra Malaysia</p><p class="education-period">2025–Present · Ongoing</p></div></li><li class="education-row"><span class="education-logo"><img src="institution-logos/cbsua.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span><div class="education-text"><h4>Master of Science in Plant Protection</h4><p class="education-specialisation">Plant Pathology</p><p class="education-institution">Central Bicol State University of Agriculture</p><p class="education-period">2019–2023</p></div></li><li class="education-row"><span class="education-logo"><img src="institution-logos/bicol-university.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span><div class="education-text"><h4>Bachelor in Agricultural Technology</h4><p class="education-institution">Bicol University</p><p class="education-period">2017–2018</p></div></li></ul><h3 class="education-group">Technical and Vocational Qualifications</h3><ul class="education-list"><li class="education-row"><span class="education-logo"><img src="institution-logos/tesda.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span><div class="education-text"><h4>Agricultural Crops Production National Certificate I</h4><p class="education-institution">Technical Education and Skills Development Authority</p><p class="education-period">302 hours</p></div></li><li class="education-row"><span class="education-logo"><img src="institution-logos/tesda.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span><div class="education-text"><h4>Organic Agriculture Production National Certificate II</h4><p class="education-institution">Technical Education and Skills Development Authority</p><p class="education-period">232 hours</p></div></li><li class="education-row"><span class="education-logo"><img src="institution-logos/tesda.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span><div class="education-text"><h4>Horticulture National Certificate II</h4><p class="education-institution">Technical Education and Skills Development Authority</p><p class="education-period">232 hours</p></div></li></ul></section>
+
+
+            <!-- ==========================================
+                 16. CONTACT AND RESEARCHER PROFILES
+                 ========================================== -->
+
+            <section id="contact">
+
+                <h2>Contact</h2>
+
+                <div class="psc-contact-content"><p class="psc-contact-intro">Connect with me for research collaboration, professional services and academic opportunities.</p><div class="psc-contact-grid"><article class="psc-contact-card"><span class="psc-contact-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l5-5 4 4 5-8"/><path d="M17 7h4v4"/></svg></span><h3>Professional Services</h3><p>Crop production and health assessment, farm planning and development, agricultural data analysis, geospatial and spatial data analysis, and scientific data visualization.</p></article><article class="psc-contact-card"><span class="psc-contact-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12 4-6 4 2 3-2 5 1 4 5-3 3-5-4-3 3a2 2 0 0 1-3-3l3-3"/><path d="M6 14l6 6 2-1 2-2 2-2"/><path d="M2 12l3 3M22 12l-3 3"/></svg></span><h3>Research Collaboration</h3><p>Collaborative research in precision agriculture, crop health and productivity, plant pathology, agricultural sensing and technology development.</p></article></div><div class="psc-contact-email-row"><div class="psc-contact-email-address"><span class="psc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="psc-email-text">jayryl.enano@cbsua.edu.ph</span></div><button type="button" class="psc-copy-email" data-email="jayryl.enano@cbsua.edu.ph" onclick="const button=this;const email=button.dataset.email;const label=button.querySelector(&#x27;span&#x27;);const copied=()=&gt;{label.textContent=&#x27;Copied&#x27;;clearTimeout(button.copyTimer);button.copyTimer=setTimeout(()=&gt;{label.textContent=&#x27;Copy email&#x27;;},1800);};const fallback=()=&gt;{window.prompt(&#x27;Copy email address:&#x27;,email);};if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(email).then(copied).catch(fallback);}else{fallback();}" title="Copy professional email address"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy email</span></button></div></div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 17. WEBSITE FOOTER
+                 ========================================== -->
+
+            <footer class="professional-footer">
+
+                <p class="pf-name">Jayryl Doma Enano</p>
+
+                <div class="pf-domains">
+                    <span class="pf-domain">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><path d="M12 21v-9"/><path d="M12 14C5 14 3 9 3 5c6 0 9 3 9 9Z"/><path d="M12 10c0-5 4-8 9-8 0 5-3 8-9 8Z"/></svg>
+                        <span>Agricultural Technology</span>
+                    </span>
+                    <span class="pf-separator" aria-hidden="true">|</span>
+                    <span class="pf-domain">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 0 0 0-14h-1"/><path d="M9 14h2"/><path d="M10 18v4"/><rect x="7" y="5" width="6" height="8" rx="1"/><path d="M9 5V2h2v3"/><path d="M8 13v3h4v-3"/></svg>
+                        <span>Research</span>
+                    </span>
+                    <span class="pf-separator" aria-hidden="true">|</span>
+                    <span class="pf-domain">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20v-6"/><path d="M8 20v-9"/><path d="M13 20v-5"/><path d="M18 20V8"/><path d="m3 10 5-5 5 4 8-8"/><path d="M17 1h4v4"/></svg>
+                        <span>Data Analytics</span>
+                    </span>
+                </div>
+
+                <p class="pf-copyright">
+                    &copy; 2026 All rights reserved.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+<!-- BEGIN COMPACT THEME ICONS -->
+
+<script>
+(function () {
+    "use strict";
+
+    function initializeThemeIcons() {
+
+        const control = document.querySelector(
+            ".theme-control"
+        );
+
+        if (!control) return;
+
+        const select = control.querySelector("select");
+
+        if (
+            !select ||
+            control.querySelector(".compact-theme-switcher")
+        ) {
+            return;
+        }
+
+        const options = Array.from(select.options);
+
+        if (
+            !options.some(option => option.value === "light") ||
+            !options.some(option => option.value === "dark")
+        ) {
+            return;
+        }
+
+        const group = document.createElement("div");
+
+        group.className = "compact-theme-switcher";
+
+        group.setAttribute("role", "group");
+
+        group.setAttribute(
+            "aria-label",
+            "Website appearance"
+        );
+
+        // Small sun and moon icons.
+
+        group.innerHTML = `
+            <button
+                type="button"
+                class="compact-theme-button"
+                data-mode="light"
+                aria-label="Light mode"
+                aria-pressed="false"
+                title="Light mode"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2
+                        M5 5l1.5 1.5 M17.5 17.5L19 19
+                        M5 19l1.5-1.5 M17.5 6.5L19 5">
+                    </path>
+                </svg>
+            </button>
+
+            <button
+                type="button"
+                class="compact-theme-button"
+                data-mode="dark"
+                aria-label="Dark mode"
+                aria-pressed="false"
+                title="Dark mode"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M20.9 13.35 A9 9 0 1 1 10.65 3.1
+                        A7 7 0 0 0 20.9 13.35Z">
+                    </path>
+                </svg>
+            </button>
+        `;
+
+        const buttons = group.querySelectorAll(
+            ".compact-theme-button"
+        );
+
+        const systemPreference = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        );
+
+        // Determine the current website appearance.
+
+        function getCurrentTheme() {
+
+            const theme =
+                document.documentElement.getAttribute(
+                    "data-theme"
+                );
+
+            if (theme === "light" || theme === "dark") {
+                return theme;
+            }
+
+            return systemPreference.matches
+                ? "dark"
+                : "light";
+        }
+
+        // Highlight the currently active icon.
+
+        function updateActiveIcon() {
+
+            const theme = getCurrentTheme();
+
+            buttons.forEach(function (button) {
+
+                const active =
+                    button.dataset.mode === theme;
+
+                button.classList.toggle(
+                    "is-active",
+                    active
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+            });
+        }
+
+        // Reuse the original change event and preference storage.
+
+        buttons.forEach(function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    select.value = button.dataset.mode;
+
+                    select.dispatchEvent(
+                        new Event("change", {
+                            bubbles: true
+                        })
+                    );
+
+                    updateActiveIcon();
+
+                    window.requestAnimationFrame(
+                        updateActiveIcon
+                    );
+                }
+            );
+        });
+
+        // Keep the icons synchronized with the active theme.
+
+        select.addEventListener(
+            "change",
+            updateActiveIcon
+        );
+
+        if (systemPreference.addEventListener) {
+
+            systemPreference.addEventListener(
+                "change",
+                updateActiveIcon
+            );
+        }
+
+        const observer = new MutationObserver(
+            updateActiveIcon
+        );
+
+        observer.observe(
+            document.documentElement,
+            {
+                attributes: true,
+                attributeFilter: ["data-theme"]
+            }
+        );
+
+        // Display the miniature appearance switcher.
+
+        control.appendChild(group);
+
+        updateActiveIcon();
+
+        // Hide the original appearance dropdown.
+
+        control.classList.add("theme-icons-ready");
+    }
+
+    // Allow the original theme engine to initialize first.
+
+    if (document.readyState === "complete") {
+
+        initializeThemeIcons();
+
+    } else {
+
+        window.addEventListener(
+            "load",
+            initializeThemeIcons,
+            {once: true}
+        );
+    }
+
+})();
+</script>
+
+<!-- END COMPACT THEME ICONS -->
+
+</body>
+
+</html>
